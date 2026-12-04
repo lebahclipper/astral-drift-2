@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Drift — A Deep Space Expedition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="meters">
+        <div class="meter"><span class="label">FUEL</span><div class="bar"><div id="fuelFill" class="fill fuel"></div></div><span id="fuelText" class="value">100</span></div>
+        <div class="meter"><span class="label">HULL</span><div class="bar"><div id="hullFill" class="fill hull"></div></div><span id="hullText" class="value">100</span></div>
+      </div>
+      <div class="resources">
+        <div class="res"><span class="res-label">CREDITS</span><span id="creditsText" class="res-value">120</span></div>
+        <div class="res"><span class="res-label">ORE</span><span id="oreText" class="res-value">0</span></div>
+        <div class="res"><span class="res-label">RELICS</span><span id="relicText" class="res-value">0 / 3</span></div>
+        <div class="res"><span class="res-label">CHARTED</span><span id="chartText" class="res-value">0 / 6</span></div>
+      </div>
+      <div id="objective" class="objective">Chart all 6 planets</div>
+    </div>
+
+    <div id="logPanel">
+      <div class="log-title">EXPEDITION LOG</div>
+      <ul id="logList"></ul>
+    </div>
+
+    <div id="hint" class="hint"></div>
+    <div id="toast" class="toast hidden"></div>
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div id="dockPanel" class="hidden">
+      <div class="dock-title" id="dockTitle">HAVEN STATION</div>
+      <div class="dock-row"><span>Refuel — hold <b>F</b></span><span id="dockFuel">1 cr / 2 fuel</span></div>
+      <div class="dock-row"><span>Repair — hold <b>R</b></span><span>1 cr / 2 hull</span></div>
+      <div class="dock-row"><span>Sell ore — press <b>X</b></span><span>3 cr / ore</span></div>
+      <div class="dock-row dim">Thrust away to undock</div>
+    </div>
+  </div>
+
+  <!-- Start screen -->
+  <div id="menu" class="overlay">
+    <div class="menu-inner">
+      <div class="menu-kicker">DEEP SPACE EXPEDITION &middot; SECTOR 7G</div>
+      <h1>ASTRAL<br>DRIFT</h1>
+      <p class="menu-story">Your survey ship <b>SS Lumen</b> has one job: chart the six worlds of the
+      Vell system, recover three lost relics from the wrecks drifting between them,
+      and make it home to Haven Station. Fuel is precious. The star is hungry.
+      The belt is rich.</p>
+      <div class="menu-controls">
+        <div><b>W / S</b> thrust &middot; <b>A / D</b> steer &middot; <b>Shift</b> brake</div>
+        <div><b>Click</b> fire mining laser &middot; <b>E</b> scan / salvage &middot; <b>P</b> pause</div>
+        <div>Dock at a station to refuel, repair and sell ore.</div>
+      </div>
+      <button id="launchBtn" class="big-btn">LAUNCH EXPEDITION</button>
+      <div class="menu-foot">A complete game &middot; no network needed &middot; sound-free</div>
+    </div>
+  </div>
+
+  <!-- End screens -->
+  <div id="endScreen" class="overlay hidden">
+    <div class="menu-inner">
+      <div class="menu-kicker" id="endKicker">EXPEDITION COMPLETE</div>
+      <h1 id="endTitle">HOME AGAIN</h1>
+      <p class="menu-story" id="endStory"></p>
+      <div id="endStats" class="end-stats"></div>
+      <button id="againBtn" class="big-btn">FLY AGAIN &nbsp;(R)</button>
+    </div>
+  </div>
+
+  <div id="paused" class="overlay hidden"><div class="menu-inner"><h1>PAUSED</h1><p class="menu-story">Press P to resume.</p></div></div>
+  <div id="selftest"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
